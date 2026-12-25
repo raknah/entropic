@@ -279,9 +279,10 @@ table { margin-top: 10px; border-collapse: collapse; font-variant-numeric: tabul
 .more ul { list-style: none; margin-top: 32px; }
 .more li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: 4px clamp(28px, 4vw, 60px); align-items: baseline; padding: 20px 0; border-top: 1px solid var(--line); }
 .more li a { justify-self: start; font-size: 26px; font-weight: 700; letter-spacing: -.02em; line-height: 1.2; }
-.ways > .way:first-child { margin-top: 0; } .ways .way h2 { font-size: clamp(30px, 3.4vw, 46px); }
+.ways > .way:first-child { margin-top: 0; } .ways .way :is(h2, h3) { font-size: clamp(30px, 3.4vw, 46px); }
 .ways .way:nth-of-type(odd) > :first-child { order: 0; } .ways .way:nth-of-type(odd) { grid-template-columns: minmax(0, 1fr) minmax(0, 1.45fr); }
 .ways .way:nth-of-type(even) > :first-child { order: 2; } .ways .way:nth-of-type(even) { grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); }
+.settings .ways { margin-top: clamp(64px, 8vw, 112px); } .install h3 { margin-top: 36px; }
 main > .first { margin-top: clamp(44px, 6vw, 84px); } .first .aside { margin-top: 18px; }
 .fit { min-height: 280px; padding: 32px; border-radius: 14px; border: 1px solid var(--line); background-color: var(--page); background-image: radial-gradient(var(--dot) 1px, transparent 1.4px); background-size: 24px 24px; }
 .fit .card { max-width: 380px; margin-inline: auto; }

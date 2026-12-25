@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Entropic theme: paper, ink and a red pen for Obsidian</title>
-<meta name="description" content="A theme for Obsidian, shown on seven real notes. Free and open source.">
+<meta name="description" content="A theme for Obsidian, shown on seven real notes, with a settings page where every change shows at once. Free and open source.">
 <meta property="og:title" content="The Entropic theme: paper, ink and a red pen for Obsidian">
-<meta property="og:description" content="A theme for Obsidian, shown on seven real notes. Free and open source.">
+<meta property="og:description" content="A theme for Obsidian, shown on seven real notes, with a settings page where every change shows at once. Free and open source.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://raknah.github.io/entropic/theme.html">
 <meta property="og:image" content="https://raknah.github.io/entropic/images/share-theme.jpg">
@@ -33,7 +33,6 @@
     <a href="custom-srs.html">Custom SRS</a>
     <a href="theme.html" aria-current="page">Theme</a>
     <a href="canvas-tools.html">Canvas Tools</a>
-    <a href="theme-settings.html">Theme Settings</a>
     <a href="live-highlight.html">Live Highlight</a>
     <a class="extra" href="#install">Install</a>
     <a class="extra" href="https://github.com/raknah">GitHub</a>
@@ -113,6 +112,33 @@ c <span class="o">=</span> Coord<span class="p">(</span><span class="p">(</span>
   </div>
 </section>
 
+<section class="settings wrap" id="settings">
+  <div class="day">
+    <h2>Change it and see it change</h2>
+    <p>The plugin Theme Settings gives the theme a settings page under its own name. Move a slider, and the page behind it follows.</p>
+    <figure class="clip"><video data-film="theme" poster="films/theme-light.webp" width="1600" height="938" muted playsinline preload="none" aria-label="The theme's settings beside a canvas: the connecting lines thicken as a slider moves, then the title grows, and an arrow brings each back to the original"></video></figure>
+  </div>
+  <div class="ways">
+  <article class="way">
+    <div>
+      <h3>One card for each part</h3>
+      <p>Colour, text, canvas, tables: each has a card of its own, in place of one long list. A card shows its main colours and says what you have changed.</p>
+      <p>Changed your mind? The arrow beside a setting brings the original back.</p>
+    </div>
+    <div class="shots"><img class="shot on-light" src="images/sections-light.webp" width="888" height="767" loading="lazy" alt="The settings page of the Entropic theme: a grid of cards for colour, text, headings, canvas and more"><img class="shot on-dark" src="images/sections-dark.webp" width="888" height="767" loading="lazy" alt="The settings page of the Entropic theme: a grid of cards for colour, text, headings, canvas and more"></div>
+  </article>
+
+  <article class="way">
+    <div>
+      <h3>Your theme, not only ours</h3>
+      <p>It works with themes that support the plugin Style Settings. This is Minimal, by another author, with nothing set up for it. Change theme, and the page changes too.</p>
+      <p class="aside">Tried so far with two themes: Entropic and Minimal.</p>
+    </div>
+    <div class="shots"><img class="shot" src="images/minimal.webp" width="884" height="767" loading="lazy" alt="The same kind of page for the Minimal theme, with cards for its interface colours, headings and more"></div>
+  </article>
+  </div>
+</section>
+
 <section class="install wrap" id="install">
   <div>
     <h2>Install the theme</h2>
@@ -122,11 +148,18 @@ c <span class="o">=</span> Coord<span class="p">(</span><span class="p">(</span>
       <li>Put them in <code>.obsidian/themes/Entropic/</code> in your vault.</li>
       <li>Choose Entropic in Settings, under Appearance.</li>
     </ol>
-    <p>With <a href="https://github.com/TfTHacker/obsidian42-brat">BRAT</a>, add the theme's GitHub address instead, and updates arrive by themselves.</p>
+    <h3>To change its settings</h3>
+    <ol>
+      <li>Install and turn on Style Settings, in Settings under Community plugins. It stores your choices.</li>
+      <li>Download <code>main.js</code>, <code>manifest.json</code> and <code>styles.css</code> from the latest release of Theme Settings.</li>
+      <li>Put them in <code>.obsidian/plugins/theme-settings/</code> in your vault.</li>
+      <li>Restart Obsidian and turn it on in Settings, under Community plugins.</li>
+    </ol>
+    <p>With <a href="https://github.com/TfTHacker/obsidian42-brat">BRAT</a>, add the GitHub address of each instead, and updates arrive by themselves.</p>
   </div>
   <ul class="downloads">
     <li class="lead"><strong>Entropic</strong><span>Obsidian 1.13 or later</span><span class="links"><a class="button" href="https://github.com/raknah/obsidian-entropic/releases/latest">Download</a> <a href="https://github.com/raknah/obsidian-entropic#install">Guide</a></span></li>
-    <li><strong>Theme Settings</strong><span>Optional: change the theme's sizes and colours from a settings page</span><span class="links"><a href="theme-settings.html">See it</a></span></li>
+    <li><strong>Theme Settings</strong><span>Optional, for this theme or another. Obsidian 1.8.7 or later, with Style Settings</span><span class="links"><a href="https://github.com/raknah/obsidian-theme-settings/releases/latest">Download</a> <a href="https://github.com/raknah/obsidian-theme-settings#install">Guide</a></span></li>
   </ul>
 </section>
 
@@ -141,6 +174,7 @@ c <span class="o">=</span> Coord<span class="p">(</span><span class="p">(</span>
     <h2>Credits</h2>
     <p>The passages quoted in the theme's notes are from <cite>The Magician Within</cite> by Robert L. Moore and Douglas Gillette, and <cite>The Divided Self</cite> by R. D. Laing.</p>
     <p>The notes are the author's own. Icons in them by <a href="https://lucide.dev">Lucide</a> (<a href="THIRD-PARTY.md">licence</a>).</p>
+    <p>The canvas in the recording is one student's notes, not medical advice. Minimal is a theme by <a href="https://github.com/kepano/obsidian-minimal">kepano</a>.</p>
     <p>Not affiliated with Obsidian. This page sets no cookies and has no trackers.</p>
   </div>
 </footer>
