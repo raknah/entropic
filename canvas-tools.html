@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Canvas Tools: cards that grow as you write, for Obsidian</title>
+<meta name="description" content="Four small tools for the Obsidian canvas: cards that fit their text, canvases inside canvases, properties, and scrolling that suits your hand.">
+<meta property="og:title" content="Canvas Tools: cards that grow as you write, for Obsidian">
+<meta property="og:description" content="Four small tools for the Obsidian canvas: cards that fit their text, canvases inside canvases, properties, and scrolling that suits your hand.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://raknah.github.io/entropic/canvas-tools.html">
+<meta property="og:image" content="https://raknah.github.io/entropic/images/share-canvas-tools.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="images/icon.svg" type="image/svg+xml">
+<script>
+  // Before the first paint: the reader's own choice, else what their computer uses.
+  (function () {
+    var t; try { t = localStorage.getItem('theme'); } catch (e) {}
+    document.documentElement.dataset.theme = t || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  })();
+</script>
+<link rel="stylesheet" href="styles.css">
+<script src="canvas-tools.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the page</a>
+
+<header class="top wrap">
+  <a class="name" href="index.html">Entropic</a>
+  <nav aria-label="Site">
+    <a href="custom-srs.html">Custom SRS</a>
+    <a href="theme.html">Theme</a>
+    <a href="canvas-tools.html" aria-current="page">Canvas Tools</a>
+    <a href="theme-settings.html">Theme Settings</a>
+    <a href="live-highlight.html">Live Highlight</a>
+    <a class="extra" href="#install">Install</a>
+    <a class="extra" href="https://github.com/raknah">GitHub</a>
+  </nav>
+  <button type="button" class="theme" data-theme-switch>Dark</button>
+</header>
+
+<main id="main">
+
+<section class="hero wrap">
+  <h1>You write, the cards move over</h1>
+  <div class="hero-side">
+    <p>Canvas Tools takes the pushing and resizing out of an <a href="https://obsidian.md">Obsidian</a> canvas. It is four small tools, each with its own switch.</p>
+    <p class="actions"><a class="button" href="#install">Install Canvas Tools</a> <a href="https://github.com/raknah/obsidian-canvas-tools#readme">Read the guide</a></p>
+  </div>
+</section>
+
+<section class="ways wrap">
+  <article class="way">
+    <div>
+      <h2>Cards that fit their text</h2>
+      <p>A card grows with every line, and the cards it touches move along, each pushing the next. Try it here.</p>
+      <p>Only the card you are writing in changes size. Everything else on the canvas keeps the shape you gave it.</p>
+    </div>
+    <div class="fit">
+      <textarea class="card fit-card" rows="1" spellcheck="false" aria-label="A card that grows as you type">Type here. This card grows with its text.</textarea>
+      <div class="card fit-next"><strong class="t">Touching card</strong><span class="b">Moves down to make room</span></div>
+    </div>
+  </article>
+
+  <article class="way">
+    <div>
+      <h2>Canvases inside canvases</h2>
+      <p>One canvas can show another. Click it, and you are there. What is inside is locked until then, so nothing moves by accident.</p>
+      <p class="aside">Needs the plugin Advanced Canvas, which draws the canvas inside.</p>
+    </div>
+    <div class="shots"><img class="shot on-light" src="images/portal-light.webp" width="1600" height="1000" loading="lazy" alt="The canvas Facial pain. At its right edge, the canvas Trigeminal neuralgia is shown inside it"><img class="shot on-dark" src="images/portal-dark.webp" width="1600" height="1000" loading="lazy" alt="The canvas Facial pain. At its right edge, the canvas Trigeminal neuralgia is shown inside it"></div>
+  </article>
+
+  <article class="way">
+    <div>
+      <h2>Its properties, one click away</h2>
+      <p>Tags, related canvases and dates unfold from the corner and fold back again. Links open, and tags search your vault.</p>
+      <p class="aside">Read only. Advanced Canvas is where you add them.</p>
+    </div>
+    <div class="shots"><img class="shot on-light" src="images/properties-light.webp" width="1100" height="688" loading="lazy" alt="A sheet in the corner of a canvas lists its type, tags, related canvas and status"><img class="shot on-dark" src="images/properties-dark.webp" width="1100" height="688" loading="lazy" alt="A sheet in the corner of a canvas lists its type, tags, related canvas and status"></div>
+  </article>
+</section>
+
+<section class="ways wrap">
+  <div class="day">
+    <h2>Three of them in 24 seconds</h2>
+    <p>A card is finished, its neighbour moves, the canvas inside opens, and its properties unfold. The fourth tool is not in the film: one click switches scrolling between mouse and trackpad.</p>
+    <figure class="clip"><video data-film="tune" poster="films/tune-light.webp" width="1600" height="1000" muted playsinline preload="none" aria-label="Two lines are added to a card, which grows and moves its neighbour down. A canvas shown inside this one opens with a click, and its properties unfold"></video></figure>
+  </div>
+</section>
+
+<section class="yours wrap">
+  <h2>What it leaves alone</h2>
+  <ul>
+    <li><strong>Your files.</strong> The plugin writes none. Obsidian saves a card's new size, as it does when you resize one by hand.</li>
+    <li><strong>Your other cards.</strong> Cards you made before stay as they are until you edit them.</li>
+    <li><strong>Your connection.</strong> Nothing goes online.</li>
+  </ul>
+</section>
+
+<section class="install wrap" id="install">
+  <div>
+    <h2>Install Canvas Tools</h2>
+    <p>Free, and open source under the MIT licence.</p>
+    <ol>
+      <li>Download <code>main.js</code>, <code>manifest.json</code> and <code>styles.css</code> from the latest release.</li>
+      <li>Put them in <code>.obsidian/plugins/canvas-tools/</code> in your vault.</li>
+      <li>Restart Obsidian and turn it on in Settings, under Community plugins.</li>
+    </ol>
+    <p>With <a href="https://github.com/TfTHacker/obsidian42-brat">BRAT</a>, add the plugin's GitHub address instead, and updates arrive by themselves.</p>
+  </div>
+  <ul class="downloads">
+    <li class="lead"><strong>Canvas Tools</strong><span>Obsidian 1.8.7 or later, on a computer</span><span class="links"><a class="button" href="https://github.com/raknah/obsidian-canvas-tools/releases/latest">Download</a> <a href="https://github.com/raknah/obsidian-canvas-tools#install">Guide</a></span></li>
+  </ul>
+</section>
+
+</main>
+
+<footer class="foot wrap">
+  <div>
+    <h2>Good to know</h2>
+    <p>One person makes these tools and uses them daily, on a Mac, with about 450 canvases and 3000 words. Few other setups have been tried, so <a href="https://github.com/raknah/obsidian-canvas-tools/issues">report what breaks</a>.</p>
+  </div>
+  <div>
+    <h2>Credits</h2>
+    <p>The canvases shown are one student's notes, not medical advice. Filmed in Obsidian.</p>
+    <p>Not affiliated with Obsidian. This page sets no cookies and has no trackers.</p>
+  </div>
+</footer>
+</body>
+</html>

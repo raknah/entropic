@@ -1,0 +1,54 @@
+/* Notes as the Entropic theme shows them in reading view. Sizes and colours measured in Obsidian, 2026-12-25. */
+.note-list { display: grid; margin-top: 32px; }
+.note-list button { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 13px 0 13px 16px; border: 0; background: none; text-align: left; line-height: 1.25; color: var(--soft); box-shadow: inset 1px 0 var(--line); }
+.note-list b { font-size: 17px; letter-spacing: -.01em; } .note-list small { flex: none; font-size: 15px; }
+.note-list button:hover b { color: var(--ink); } .note-list [aria-pressed="true"] { color: var(--ink); box-shadow: inset 3px 0 var(--red); }
+
+.note {
+  --nx: rgba(4, 36, 38, .89); --ni: rgba(4, 36, 38, .77); --ns: rgba(4, 36, 38, .965); --np: #5c5c5c; --ng: #9a7b0a;
+  --hb: rgba(120, 98, 60, .016); --hs: rgba(90, 70, 40, .055); --hp: #d8d3c4;
+  height: min(760px, 82vh); overflow: auto; overscroll-behavior: auto; border: 1px solid var(--line); border-radius: 14px; background: var(--page);
+  color: var(--nx); font-size: 15px; line-height: 1.65;   /* the theme has weight 300 and 1.6; Helvetica is thinner and closer set than Obsidian's text */
+  scrollbar-width: thin; scrollbar-color: color-mix(in srgb, var(--ink) 26%, transparent) transparent;
+}
+[data-theme="dark"] .note { --nx: #f5f0e4; --ni: rgba(250, 247, 240, .7); --ns: rgba(250, 247, 240, .965); --np: #b3b3b3; --ng: #d4b445; --hb: rgba(255, 245, 220, .016); --hs: rgba(0, 0, 0, .15); --hp: #3a3833; }
+.note > div { max-width: 760px; margin-inline: auto; padding: 40px 40px 64px; }
+.note p { max-width: none; margin: 1em 0; text-wrap: wrap; }
+.note em { color: var(--ni); } .note strong { font-weight: 700; color: var(--ns); }
+.note h4, .note h5, .note h6 { margin: 0; text-wrap: balance; }
+.note h4 { font-size: 2.05em; font-weight: 800; line-height: 1.2; letter-spacing: -.015em; margin-bottom: .5em; }
+.note .n1 { font-size: 1.9em; font-weight: 800; line-height: 1.2; letter-spacing: -.015em; margin: 1.32em 0 .53em; }
+.note .n2 { font-size: 1.45em; font-weight: 700; line-height: 1.2; letter-spacing: -.011em; text-align: center; margin: 1.72em 0 .69em; } .note .nc + .n2 { margin-top: .7em; }
+.note .n1 + .n3 { margin-top: 0; }
+.note .n3 { font-size: 1.15em; font-weight: 700; line-height: 1.3; letter-spacing: -.008em; margin: 2.1em 0 .87em; }
+.note ol, .note ul { margin: 1em 0; padding-left: 1.88em; } .note li { padding: .075em 0; } .note li::marker { color: var(--teal); }
+.nl { text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--red) 30%, transparent); text-underline-offset: .2em; opacity: .7; }
+.tag { display: inline-block; padding: .25em .75em; border: 1px solid color-mix(in srgb, var(--tc, var(--red)) 40%, transparent); border-radius: 99px; background: color-mix(in srgb, var(--tc, var(--red)) 2.4%, transparent); color: var(--tc, var(--red)); font-size: .88em; line-height: 1.1; white-space: nowrap; }
+.tag.gold { --tc: var(--ng); }
+
+.np { margin: 0 0 1.87em; padding: 13px 14px 13px 30px; border: 1px solid color-mix(in srgb, var(--gold) 55%, var(--page)); border-radius: 14px; font-size: .95em; }
+.np > div { display: grid; grid-template-columns: 9.2em minmax(0, 1fr); padding: .1em 0; } .np dt { display: flex; align-items: center; align-self: start; gap: .55em; color: var(--np); } .np dd { margin: 0; color: var(--ink); overflow-wrap: anywhere; }
+.np svg { width: 1.15em; height: 1.15em; } .note svg { flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.np .nl { margin-right: .4em; }
+.pill { display: inline-block; padding: .22em .8em; border: 1px solid color-mix(in srgb, var(--teal) 28%, transparent); border-radius: 99px; background: color-mix(in srgb, var(--teal) 5%, transparent); font-size: .92em; line-height: 1.2; }
+
+.nc { margin: 1em 0; padding: 21px 22px 20px; border: 1.5px solid rgb(var(--co) / .1); border-radius: 14px; background: rgb(var(--co) / .05); }
+.nc > .nt { text-wrap: pretty; display: flex; align-items: flex-start; gap: .55em; color: var(--ct); font-size: 1.2em; font-weight: 700; line-height: 1.3; }
+[data-theme="dark"] .nc > .nt { color: rgb(var(--co)); }
+.nc > .nt strong { font-weight: 800; color: inherit; } .nc > .nt em { color: inherit; } .nc > .nt svg { width: 25px; height: 25px; margin-top: -1px; color: rgb(var(--co)); }
+.nc > .nt + * { margin-top: 8px; } .nc > :last-child, .nh > :last-child { margin-bottom: 0; }
+.nh { margin: 1em 0; padding: 15px 22px 15px 20.8px; border: 1px solid color-mix(in srgb, var(--ink) 5%, transparent); border-left: 2.5px solid var(--red); border-radius: 2px 14px 14px 2px; background: linear-gradient(to right, var(--hs), transparent 20.8px), var(--hb); font-size: .95em; line-height: 1.62; }
+.nh > .nt { font-size: .95em; line-height: 1.3; } .nh > .nt + p { margin-top: 8px; } .note .nh + * { margin-top: 75px; } .note .np + * { margin-top: 0; } .nh > .nt .nl { color: var(--red); opacity: .82; } .nh.nolink { border-left-color: var(--hp); }
+.note .nh code { padding: 0; background: none; color: inherit; font-weight: 500; } .nh code:not(:last-child)::after { content: " · "; }
+
+.note code { padding: .15em .3em; border-radius: 4px; background: var(--code-bg); color: var(--c-n); font: 700 .875em/1.6 ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+.note pre { margin: 1em 0; padding: 16px 20px; border-radius: 14px; background: var(--code-bg); overflow-x: auto; tab-size: 4; }
+.note pre code { display: block; padding: 0 clamp(0px, 3%, 30px); background: none; font-weight: 400; line-height: 1.75; }
+.note math { font-family: "STIX Two Math", "Cambria Math", "Latin Modern Math", "Noto Sans Math", math; font-size: 1.12em; } .note mtable mtr > mtd { padding: .25em 0; text-align: left; } .note mtable mtr > mtd:first-child { text-align: right; } .nm { margin: 1.2em 0; overflow-x: auto; overflow-y: hidden; padding: .3em 2px; }
+.note hr { margin: 2em 0; border: 0; border-top: 1px solid var(--line); } .note mark { color: var(--ink); background: var(--mark); }
+.note .said { margin: 0 0 1.6em; padding-bottom: 1em; border-bottom: 1px solid var(--line); font-size: 15px; color: var(--soft); }
+.note figure { margin: 1.4em 0; } .note :is(img, video) { display: block; width: 100%; height: auto; border-radius: 14px; } .note figcaption { margin-top: .6em; }
+.nw { margin: 1em 0; overflow-x: auto; } .nw table { border-collapse: collapse; } .nw :is(th, td) { padding: 8px 14px; border: 1px solid color-mix(in srgb, var(--ink) 35%, transparent); text-align: left; vertical-align: top; } .nw th { font-size: inherit; font-weight: 700; color: var(--ns); } .nw tbody tr:nth-child(odd) { background: color-mix(in srgb, var(--ink) 3.5%, transparent); }
+
+@media (max-width: 980px) { .note-list { margin-top: 24px; } }
+@media (max-width: 640px) { .nw table { min-width: 560px; } .note p { overflow-x: auto; overflow-y: hidden; } .note { height: min(620px, 78vh); } .note > div { padding: 26px 18px 40px; } .np { padding-left: 16px; } .np > div { grid-template-columns: 7.4em minmax(0, 1fr); } .nc { padding: 17px 16px; } .note .nh + * { margin-top: 48px; } .note { font-size: 16px; } .note h4 { font-size: 1.7em; } }

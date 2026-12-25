@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Custom SRS: it asks just before you forget</title>
+<meta name="description" content="Spaced repetition on the Obsidian canvas itself, and for languages, from the thing to the word to a sentence of your own. Free and open source.">
+<meta property="og:title" content="Custom SRS: it asks just before you forget">
+<meta property="og:description" content="Spaced repetition on the Obsidian canvas itself, and for languages, from the thing to the word to a sentence of your own. Free and open source.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://raknah.github.io/entropic/custom-srs.html">
+<meta property="og:image" content="https://raknah.github.io/entropic/images/share-srs.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="images/icon.svg" type="image/svg+xml">
+<script>
+  // Before the first paint: the reader's own choice, else what their computer uses.
+  (function () {
+    var t; try { t = localStorage.getItem('theme'); } catch (e) {}
+    document.documentElement.dataset.theme = t || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  })();
+</script>
+<link rel="stylesheet" href="styles.css">
+<script src="srs.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the page</a>
+
+<header class="top wrap">
+  <a class="name" href="index.html">Entropic</a>
+  <nav aria-label="Site">
+    <a href="custom-srs.html" aria-current="page">Custom SRS</a>
+    <a href="theme.html">Theme</a>
+    <a href="canvas-tools.html">Canvas Tools</a>
+    <a href="theme-settings.html">Theme Settings</a>
+    <a href="live-highlight.html">Live Highlight</a>
+    <a class="extra" href="#install">Install</a>
+    <a class="extra" href="https://github.com/raknah">GitHub</a>
+  </nav>
+  <button type="button" class="theme" data-theme-switch>Dark</button>
+</header>
+
+<main id="main">
+
+<section class="hero wrap">
+  <h1>It asks just before you forget</h1>
+  <div class="hero-side">
+    <p>Custom SRS learns how each of your <a href="https://obsidian.md">Obsidian</a> canvases fades, and each word of a language. It brings them back on the day your recall would slip, and leaves you alone on all the others.</p>
+    <p class="actions"><a class="button" href="#install">Install Custom SRS</a> <a href="index.html#demo">Try it on a canvas</a></p>
+  </div>
+</section>
+
+<section class="fade wrap" id="fade" data-title="Coronary syndrome" data-cards="33">
+  <div class="fade-words">
+    <h2>Each card fades at its own pace</h2>
+    <p>A canvas is not one memory. Custom SRS follows every card on it, and brings the canvas back on the day your average recall would fall to 90%.</p>
+    <p>Miss something and the whole canvas returns sooner, so the weak idea is mended among the ones that hold it up.</p>
+    <fieldset class="seg"><legend>Cards missed</legend>
+      <label><input type="radio" name="missed" value="0"><span>0</span></label>
+      <label><input type="radio" name="missed" value="1" checked><span>1</span></label>
+      <label><input type="radio" name="missed" value="3"><span>3</span></label>
+      <label><input type="radio" name="missed" value="10"><span>10</span></label>
+    </fieldset>
+  </div>
+  <figure class="chart">
+    <figcaption><span class="chart-title"></span><span class="chart-sub"></span></figcaption>
+    <div class="plot" tabindex="0" role="img"><svg></svg><div class="tip" hidden></div></div>
+    <details><summary>The numbers</summary><table><thead></thead><tbody></tbody></table></details>
+  </figure>
+</section>
+
+<section class="why wrap">
+  <h2>Drawing the map is how you understand it. Recalling the map is how you keep it.</h2>
+  <div class="findings">
+    <p>Students who practised recalling a science text learned more from it than students who drew concept maps of it. That held even when the final test was to draw a map. <a href="https://doi.org/10.1126/science.1199327">Karpicke and Blunt, 2011</a></p>
+    <p>Days later, people who had tested themselves remembered much more than people who had read the text again, though rereading had left the readers more confident. <a href="https://doi.org/10.1111/j.1467-9280.2006.01693.x">Roediger and Karpicke, 2006</a></p>
+    <p>The longer you want to keep something, the wider the best gap between reviews. <a href="https://doi.org/10.1037/0033-2909.132.3.354">Cepeda and others, 2006</a></p>
+  </div>
+  <p class="aside">These studies are about the method. None of them tested this plugin.</p>
+</section>
+
+<section class="day wrap">
+  <h2>Know when you are done</h2>
+  <p>Today opens with the minutes waiting for you and one button. Due canvases stop at an hour a day and due words at twenty minutes, or wherever you set them. What does not fit moves to the coming days, most overdue first.</p>
+  <figure class="clip"><video data-film="review" poster="films/review-light.webp" width="1600" height="1000" muted playsinline preload="none" aria-label="A review in Obsidian: Learn is pressed on the Today page, one card is peeked at, Show uncovers the canvas, a missed card is marked, the canvas is rated Good, a second one follows, and Today says Done for now"></video></figure>
+  <p class="aside">Filmed in Obsidian at its real speed. The study history in it is invented.</p>
+</section>
+
+<section class="languages wrap" id="languages">
+  <div class="method-head">
+    <h2>A word belongs to a thing, not to its translation</h2>
+    <p>There are three good schools of language learning, and most people pick one. Pictures make a word vivid, but leave you with words. Sentences teach how a language moves, but they are somebody else's. Writing makes it yours, but only once you have something to write with. Custom SRS puts them in that order.</p>
+  </div>
+
+  <div class="way">
+    <div>
+      <h3>First, the thing</h3>
+      <p>The front of a card is a picture or a sound, with no English on it. The back gives the word, how it is said, and room for a memory of your own. Press E if you need the English.</p>
+      <p>One note holds one thing in every language you learn.</p>
+      <p class="aside">Close to <cite>Fluent Forever</cite> by Gabriel Wyner.</p>
+    </div>
+    <figure class="flip" data-side="front">
+      <div class="flip-card">
+      <img class="front" src="images/word-front.webp" width="626" height="430" loading="lazy" alt="The front of a word card: two photographs of a hedgehog and no text">
+      <img class="back" src="images/word-back.webp" width="626" height="430" loading="lazy" alt="The back: the Greek word σκαντζόχοιρος, its pronunciation and that it is a noun">
+      </div>
+      <button type="button" class="button flip-button">Show</button>
+    </figure>
+  </div>
+
+  <div class="way">
+    <div>
+      <h3>Then, many sentences</h3>
+      <p>Grammar is easier to notice than to memorise, and you notice it by meeting it often. So a word is met again in sentences built from words you already have. Anything new in them is marked.</p>
+      <p>Press a word to meet it, and see what it opens. In the plugin, a model on your own computer writes the sentences, and you save the ones worth keeping.</p>
+      <p class="aside">Close to learning from sentences in bulk, as in Glossika.</p>
+    </div>
+    <div class="met">
+      <div class="met-words" role="group" aria-label="Words to meet"></div>
+      <p class="met-count" aria-live="polite"></p>
+      <ul class="met-sentences" tabindex="0" aria-label="Sentences"></ul>
+      <button type="button" class="line-button met-english">Show the English</button>
+    </div>
+  </div>
+
+  <div class="way">
+    <div>
+      <h3>Then, something of your own</h3>
+      <p>To recognise a word is one thing. To reach for it is another. You describe a picture in the language you are learning, ask the model on your computer what it thinks, and keep the sentence as a card.</p>
+      <p>English works the same way, for words you half know. Try one.</p>
+      <p class="aside">Close to keeping a diary in the language, except that the diary asks you back.</p>
+    </div>
+    <div class="own" data-word="wistful">
+      <p class="own-word"><strong>wistful</strong> <span>gently sad about something past or out of reach</span></p>
+      <label class="own-field"><span>A sentence of your own</span><textarea rows="3" maxlength="240"></textarea></label>
+      <p class="own-note aside" aria-live="polite">It stays on this page.</p>
+      <button type="button" class="button own-keep">Keep it</button>
+    </div>
+  </div>
+
+  <div class="findings is-two">
+    <p>Learners who wrote with new words remembered them better than learners who filled them into gaps, and those better than learners who only read them. The three tasks also took different amounts of time. <a href="https://doi.org/10.1111/0023-8333.00164">Hulstijn and Laufer, 2001</a></p>
+    <p>Against us: beginners who learnt words from translations did better than beginners who learnt them from pictures. Leaving English out costs you something at the start. The bet is that later you will not have to pass through it. <a href="https://doi.org/10.1111/1467-9922.00032">Lotto and de Groot, 1998</a></p>
+  </div>
+</section>
+
+<section class="yours wrap">
+  <h2>Your vault stays yours</h2>
+  <ul>
+    <li><strong>Your canvases are only read.</strong> The plugin never writes inside one.</li>
+    <li><strong>Your history is plain text.</strong> It sits in your own vault and is only ever added to.</li>
+    <li><strong>No account, no telemetry.</strong> Reviewing works offline.</li>
+  </ul>
+</section>
+
+<section class="install wrap" id="install">
+  <div>
+    <h2>Install Custom SRS</h2>
+    <p>Free, and open source under the MIT licence.</p>
+    <ol>
+      <li>Download <code>main.js</code>, <code>manifest.json</code> and <code>styles.css</code> from the latest release.</li>
+      <li>Put them in <code>.obsidian/plugins/canvas-srs/</code> in your vault.</li>
+      <li>Restart Obsidian and turn on Custom SRS in Settings, under Community plugins.</li>
+    </ol>
+    <p>With <a href="https://github.com/TfTHacker/obsidian42-brat">BRAT</a>, add the plugin's GitHub address instead, and updates arrive by themselves.</p>
+  </div>
+  <ul class="downloads">
+    <li class="lead"><strong>Custom SRS</strong><span>Obsidian 1.8.7 or later, on a computer</span><span class="links"><a class="button" href="https://github.com/raknah/obsidian-custom-srs/releases/latest">Download</a> <a href="https://github.com/raknah/obsidian-custom-srs#install">Guide</a></span></li>
+  </ul>
+</section>
+
+</main>
+
+<footer class="foot wrap">
+  <div>
+    <h2>Good to know</h2>
+    <p>One person makes these tools and uses them daily, on a Mac, with about 450 canvases and 3000 words. Few other setups have been tried, so <a href="https://github.com/raknah/obsidian-custom-srs/issues">report what breaks</a>.</p>
+    <p>The scheduler is FSRS-6 with its published settings, which were fitted to flashcards, not canvases. You can put in your own.</p>
+  </div>
+  <div>
+    <h2>Credits</h2>
+    <p>Scheduling by <a href="https://github.com/open-spaced-repetition/ts-fsrs">ts-fsrs</a> (<a href="THIRD-PARTY.md">licence</a>). Hedgehog photographs by <a href="https://commons.wikimedia.org/wiki/File:Igel.JPG">Gibe</a>, CC BY-SA 3.0, and <a href="https://commons.wikimedia.org/wiki/File:Erinaceus_europaeus_LC0119.jpg">Jörg Hempel</a>, CC BY-SA 2.0 DE; the word card pictures are shared under CC BY-SA 3.0.</p>
+    <p>Not affiliated with Obsidian, Fluent Forever or Glossika. This page sets no cookies and has no trackers.</p>
+  </div>
+</footer>
+</body>
+</html>
