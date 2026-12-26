@@ -260,6 +260,11 @@ table { margin-top: 10px; border-collapse: collapse; font-variant-numeric: tabul
 .met-count { margin: 24px 0 0; font-size: 24px; font-weight: 700; letter-spacing: -.02em; }
 .met-sentences { list-style: none; height: 288px; margin: 12px 0 20px; overflow: auto; border-block: 1px solid var(--line); scrollbar-width: thin; }
 .met-sentences li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 20px; padding: 9px 0; color: var(--soft); } .met-sentences li + li { border-top: 1px solid var(--line); } .met-sentences .is-new { color: var(--ink); font-weight: 700; } .met-sentences small { font-size: 15px; font-weight: 400; color: var(--soft); }
+.say { padding: clamp(28px, 4vw, 48px) clamp(22px, 3vw, 36px); border: 1px solid var(--line); border-radius: 26px; background: var(--sheet); text-align: center; }
+.say-english { margin: 0; font-size: clamp(24px, 2.4vw, 32px); font-weight: 700; letter-spacing: -.025em; line-height: 1.2; }
+.say-text { margin: 26px 0 0; } .say-text.is-hidden { visibility: hidden; }
+.say-word { display: inline-flex; flex-direction: column; align-items: center; margin: 0 8px 10px; vertical-align: top; } .say-word b { font-size: clamp(28px, 3vw, 40px); line-height: 1.25; letter-spacing: -.02em; } .say-word small { font-size: 16px; line-height: 1.45; color: var(--soft); }
+.say-note.aside { margin: 14px 0 22px; } .say-next { min-width: 170px; }
 .own { padding: clamp(22px, 3vw, 36px); border: 1px solid var(--line); border-radius: 26px; background: var(--sheet); }
 .own-word strong { display: block; font-size: clamp(36px, 4vw, 54px); letter-spacing: -.035em; line-height: 1.1; } .own-word { margin-bottom: 24px; }
 .own-field span { display: block; margin-bottom: 8px; font-size: 15px; color: var(--soft); } .own textarea { display: block; width: 100%; padding: 14px 16px; border: 1.5px solid var(--ink); border-radius: 12px; background: var(--page); color: var(--ink); font: inherit; font-size: 20px; resize: vertical; }
@@ -288,6 +293,10 @@ main > .first { margin-top: clamp(44px, 6vw, 84px); } .first .aside { margin-top
 .fit .card { max-width: 380px; margin-inline: auto; }
 .fit-card { display: block; resize: none; overflow: hidden; font-size: 20px; border: 2px solid var(--red); field-sizing: content; }
 .fit-next { margin-top: 10px; }
+.whole-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; align-items: center; min-height: 270px; }
+.whole .card { overflow: hidden; max-width: none; transition: height .35s cubic-bezier(.2, .7, .2, 1); } .whole .card .b, .whole-source { display: block; } .whole-source { margin-top: 10px; font-size: 15px; color: var(--soft); }
+.whole-tools { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; } .whole-tools .line-button { background: var(--page); } .whole-tools .line-button:hover { background: var(--fill); } .whole-tools :disabled { opacity: .4; pointer-events: none; }
+.whole-said { min-height: 3.2em; margin: 14px 0 0; }
 /* The handle is 40 px wide and stops at the edges, so its middle runs from 20 px to 20 px before the end. */
 .compare { --cut: calc(20px + (100% - 40px) * var(--part)); position: relative; border-radius: 14px; background: var(--code-bg); overflow: hidden; }
 .compare pre { margin: 0; padding: 32px 30px 74px; font: 400 clamp(12px, 1.2vw, 16px)/1.75 ui-monospace, "SF Mono", Menlo, Consolas, monospace; color: var(--c-n); white-space: pre; }

@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Canvas Tools: cards that grow as you write, for Obsidian</title>
-<meta name="description" content="Four small tools for the Obsidian canvas: cards that fit their text, canvases inside canvases, properties, and scrolling that suits your hand.">
+<meta name="description" content="Six small tools for the Obsidian canvas: cards that fit their text, a ruler and an eraser for the whole canvas, canvases inside canvases, properties, and scrolling that suits your hand.">
 <meta property="og:title" content="Canvas Tools: cards that grow as you write, for Obsidian">
-<meta property="og:description" content="Four small tools for the Obsidian canvas: cards that fit their text, canvases inside canvases, properties, and scrolling that suits your hand.">
+<meta property="og:description" content="Six small tools for the Obsidian canvas: cards that fit their text, a ruler and an eraser for the whole canvas, canvases inside canvases, properties, and scrolling that suits your hand.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://raknah.github.io/entropic/canvas-tools.html">
 <meta property="og:image" content="https://raknah.github.io/entropic/images/share-canvas-tools.jpg">
@@ -44,7 +44,7 @@
 <section class="hero wrap">
   <h1>You write, the cards move over</h1>
   <div class="hero-side">
-    <p>Canvas Tools takes the pushing and resizing out of an <a href="https://obsidian.md">Obsidian</a> canvas. It is four small tools, each with its own switch.</p>
+    <p>Canvas Tools takes the pushing and resizing out of an <a href="https://obsidian.md">Obsidian</a> canvas. It is six small tools, each with its own switch.</p>
     <p class="actions"><a class="button" href="#install">Install Canvas Tools</a> <a href="https://github.com/raknah/obsidian-canvas-tools#readme">Read the guide</a></p>
   </div>
 </section>
@@ -59,6 +59,19 @@
     <div class="fit">
       <textarea class="card fit-card" rows="1" spellcheck="false" aria-label="A card that grows as you type">Type here. This card grows with its text.</textarea>
       <div class="card fit-next"><strong class="t">Touching card</strong><span class="b">Moves down to make room</span></div>
+    </div>
+  </article>
+
+  <article class="way">
+    <div>
+      <h2>Or the whole canvas at once</h2>
+      <p>The ruler gives every card the height of its text. The eraser takes out the lines you no longer need, such as sources you have checked.</p>
+      <p>You say once what the eraser should look for, and the settings list what it would take. One undo brings everything back.</p>
+    </div>
+    <div class="fit whole">
+      <div class="whole-cards"></div>
+      <div class="whole-tools"><button type="button" class="line-button" data-do="erase">Eraser</button><button type="button" class="line-button" data-do="fit">Ruler</button><button type="button" class="line-button" data-do="undo" disabled>Undo</button></div>
+      <p class="aside whole-said" aria-live="polite">Two cards with a source line each. One is too tall, one is cut off.</p>
     </div>
   </article>
 
@@ -84,7 +97,7 @@
 <section class="ways wrap">
   <div class="day">
     <h2>Three of them in 24 seconds</h2>
-    <p>A card is finished, its neighbour moves, the canvas inside opens, and its properties unfold. The fourth tool is not in the film: one click switches scrolling between mouse and trackpad.</p>
+    <p>A card is finished, its neighbour moves, the canvas inside opens, and its properties unfold. The ruler and the eraser are not in the film, and neither is the switch between mouse and trackpad scrolling.</p>
     <figure class="clip"><video data-film="tune" poster="films/tune-light.webp" width="1600" height="1000" muted playsinline preload="none" aria-label="Two lines are added to a card, which grows and moves its neighbour down. A canvas shown inside this one opens with a click, and its properties unfold"></video></figure>
   </div>
 </section>
@@ -92,8 +105,8 @@
 <section class="yours wrap">
   <h2>What it leaves alone</h2>
   <ul>
-    <li><strong>Your files.</strong> The plugin writes none. Obsidian saves a card's new size, as it does when you resize one by hand.</li>
-    <li><strong>Your other cards.</strong> Cards you made before stay as they are until you edit them.</li>
+    <li><strong>Your files.</strong> The plugin never writes a canvas file itself. Obsidian saves the change, as it does when you make one by hand. The ruler and the eraser keep a copy of the canvas first.</li>
+    <li><strong>Your other cards.</strong> Cards you made before stay as they are until you edit them or press the ruler.</li>
     <li><strong>Your connection.</strong> Nothing goes online.</li>
   </ul>
 </section>
